@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./data/campusup.db
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    volumes:
+      - ./data:/app/data
+    command: >
+      sh -c "mkdir -p data && python seed.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
